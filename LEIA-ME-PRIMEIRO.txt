@@ -1,0 +1,41 @@
+ZULITO STORE — PACOTE COMPLETO
+==============================
+
+Este ZIP junta o site e os ficheiros necessários para compilar a aplicação Windows.
+O cliente final não precisa de Python: recebe apenas ZulitoStore.exe.
+
+COMO GERAR A APLICAÇÃO E O SITE FINAL (recomendado)
+1. Cria um repositório no GitHub.
+2. Extrai este ZIP e envia TODO o conteúdo desta pasta para a raiz do repositório.
+   Importante: a pasta .github também tem de ficar na raiz do repositório.
+3. No GitHub, abre o separador Actions.
+4. Executa "Build Zulito Store (Windows + Website)" (Run workflow).
+5. Quando terminar com sucesso, abre a execução e descarrega:
+   - ZulitoStore-Windows: contém ZulitoStore.exe.
+   - ZulitoStore-Website-Pronto: contém o site já com downloads/ZulitoStore.exe.
+6. Publica o conteúdo de ZulitoStore-Website-Pronto no teu alojamento/site.
+
+ALTERNATIVA: COMPILAR NUM PC WINDOWS
+1. Instala Python 3.10+ no PC usado para compilar (não no PC dos clientes).
+2. Executa BUILD-WINDOWS.bat.
+3. O EXE ficará em dist\\ZulitoStore.exe.
+4. Copia o EXE para website\\downloads\\ZulitoStore.exe.
+5. Publica a pasta website.
+
+ESTRUTURA
+- website/index.html: site público.
+- website/downloads/: destino do executável final.
+- zulito.py, extras.py, arrancar.py: aplicação.
+- wallpapers/: imagens usadas pela aplicação.
+- .github/workflows/: compilação automática no GitHub.
+
+LIMITES IMPORTANTES
+- O EXE ainda não está compilado neste pacote. A compilação precisa de Windows ou GitHub Actions.
+- O workflow foi preparado, mas não foi executado nesta sessão; por isso não posso garantir
+  que o EXE resultante funciona até ser compilado e testado num Windows 10/11.
+- Um EXE único não impede totalmente a extração/análise do código ou dos recursos.
+- A proteção de capturas de ecrã depende do Windows e das ferramentas usadas; não é absoluta.
+- O site não consegue impedir totalmente que visitantes guardem imagens ou consultem o código.
+- O EXE não está assinado digitalmente; o SmartScreen pode apresentar um aviso.
+
+Antes de vender/distribuir, testa a aplicação num Windows 10/11 e confirma o download no site.
