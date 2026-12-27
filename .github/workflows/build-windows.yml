@@ -20,9 +20,11 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Build Windows application
-        shell: cmd
-        run: BUILD-WINDOWS.bat
+     - name: Build Windows application
+  shell: cmd
+  run: |
+    dir /s /b BUILD-WINDOWS.bat
+    call BUILD-WINDOWS.bat
 
       - name: Prepare website
         shell: pwsh
