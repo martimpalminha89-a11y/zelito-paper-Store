@@ -1,0 +1,43 @@
+
+name: Build Zulito Store (Windows + Website)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Build Windows application
+        shell: cmd
+        run: BUILD-WINDOWS.bat
+
+      - name: Prepare website
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force website/downloads
+          Copy-Item dist/ZulitoStore.exe website/downloads/ZulitoStore.exe
+
+      - name: Upload Windows application
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZulitoStore-Windows
+          path: dist/ZulitoStore.exe
+
+      - name: Upload finished website
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZulitoStore-Website-Pronto
+          path: website/
